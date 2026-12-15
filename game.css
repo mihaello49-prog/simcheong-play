@@ -393,3 +393,39 @@
 .hero-star b { color: #ffe3a8; font-size: 14px; }
 .hero-star span { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 180px; }
 .hero-star .pips { max-width: 120px; }
+
+/* 프로필과 배치판은 각 화면의 원래 구성을 유지한다. */
+:is(.formation,.company-page) .tray, .hero-sheet .hero-body, .nego .log-sheet {
+  background: var(--panel-bg); border: 1px solid var(--panel-line); border-radius: 6px;
+  color: var(--panel-text); scrollbar-color: #495163 transparent;
+}
+:is(.formation,.company-page) .tray { padding: 9px 10px 7px; }
+.hero-sheet .hero-body { padding: 11px 13px; border-top-left-radius: 0; }
+.hero-sheet .hero-tabs { padding-left: 0; gap: 0; }
+.hero-sheet .hero-tabs button { clip-path: none; font: 500 14px var(--sans); background: #101a30; border-radius: 4px 4px 0 0; }
+.hero-sheet .hero-tabs button[aria-selected=true] { color: var(--panel-accent); background: #1b2946; box-shadow: inset 0 -2px var(--panel-accent); }
+.hero-sheet .hero-id h3, .hero-sheet .hero-lv b, .hero-sheet .hero-skill b,
+:is(.company-page,.formation) :is(.tray-head b,.screen-title h3,.foe h3) { font-family: var(--sans); font-weight: 600; }
+.hero-sheet .hero-stats li { clip-path: none; border-radius: 4px; background: #ffffff09; }
+.hero-sheet .hero-stats .main { background: #ffda9e14; }
+.hero-sheet .hero-profile dt, .hero-sheet .hero-skill b, .tray .tray-head b { color: var(--panel-accent); }
+.hero-sheet .hero-profile dd { margin: 0; }
+.hero-sheet .hero-quote { font: 600 15px/1.55 var(--sans); color: var(--panel-accent); padding-bottom: 8px; border-bottom: 1px solid var(--panel-rule); }
+:is(.company-page,.formation) .gs-bg { background: var(--panel-bg); }
+.company-page .screen-title, .formation .foe { background: #101a3099; border-image: none; border-color: var(--panel-rule); }
+.company-page .screen-title { padding-left: 16px; }
+.company-page .screen-title::before { display: none; }
+.formation .foe h3 { font-size: 20px; text-shadow: none; }
+.tray .tray-head { border-color: var(--panel-rule); color: var(--panel-muted); }
+:is(.hero-acts,.company-up,.formation) .g-btn {
+  border: 1px solid var(--panel-line); border-radius: 5px; background: #20314e; color: var(--panel-text);
+  font-family: var(--sans); font-weight: 600; letter-spacing: 0; text-shadow: none;
+}
+:is(.hero-acts,.formation) .g-btn.hot { color: #142038; background: #edcc90; }
+.nego .log-sheet { padding: 2px 16px 12px; }
+.nego .log-sheet header { position: relative; justify-content: center; min-height: 46px; font: 600 16px var(--sans); color: var(--panel-text); border-color: var(--panel-rule); }
+.nego .log-sheet header button { position: absolute; right: -10px; display: grid; place-items: center; height: 44px; }
+.nego .nego-log li { border: 0; padding: 10px 2px; line-height: 1.6; }
+.nego .nego-log li + li { border-top: 1px solid var(--panel-rule); }
+.nego .nego-log small { color: var(--panel-accent); font-weight: 500; margin-bottom: 3px; }
+.nego .nego-log li.opp small { color: var(--rose); }
