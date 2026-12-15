@@ -372,7 +372,7 @@ button.bond-row:hover { box-shadow: 0 0 0 2px var(--teal); }
 .room-zones li.open { background: rgba(255, 255, 255, 0.85); color: #cf3f6b; }
 .room-zones small { font-size: 0.66rem; opacity: 0.9; }
 .room-zones li:not(.open)::before { content: '🔒'; font-size: 0.62rem; filter: grayscale(1); }
-.room-acts { position: absolute; z-index: 3; left: 0; right: 0; bottom: max(0.8rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0 0.8rem; }
+.room-acts { position: absolute; z-index: 3; left: 0; right: 0; bottom: max(0.8rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; padding: 0 0.8rem; }
 .room-act { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.7rem 0.4rem; border: 1.5px solid var(--line); border-radius: 16px; background: var(--glass); backdrop-filter: blur(10px); box-shadow: var(--shadow); color: var(--ink); }
 .room-act b { font-size: 1.08rem; font-weight: 900; }
 .room-act small { font-size: 0.74rem; color: var(--dim); }
@@ -525,3 +525,18 @@ button.bond-row:hover { box-shadow: 0 0 0 2px var(--teal); }
 @media (prefers-reduced-motion: reduce) {
   .stage[data-shot="return"] .cg { transition: none; }
 }
+
+/* 인연 앨범: 성급(★)으로 열리는 데이트 이야기와 서비스 컷 */
+.room-album { max-height: 52cqh; overflow-y: auto; }
+.room-album ul { display: grid; gap: 0.45rem; margin-top: 0.6rem; }
+.room-album button { display: grid; gap: 0.1rem; width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid var(--line); border-radius: 12px; background: #f3f5f8; color: var(--dim); text-align: left; }
+.room-album li.open button { border-color: #f1c879; background: #fffaf0; color: var(--ink); }
+.room-album .album-kind { font-size: 0.72rem; font-weight: 700; color: #c98a1e; }
+.room-album b { font-size: 0.95rem; }
+.room-album small { font-size: 0.76rem; word-break: keep-all; }
+.room-album em { justify-self: end; font-style: normal; font-size: 0.76rem; font-weight: 700; color: var(--teal); }
+.memory-cut { position: fixed; z-index: 6; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; padding: 1rem; background: #060a18f0; animation: react-in 0.25s ease-out; }
+.memory-cut img { max-width: 100%; max-height: 72%; border-radius: 10px; box-shadow: 0 6px 24px #000a; }
+.memory-cut .memory-ph { display: grid; place-items: center; width: min(90%, 420px); aspect-ratio: 16 / 10; border: 1.5px dashed #ffffff55; border-radius: 10px; color: #ffffffaa; }
+.memory-cut p { display: grid; gap: 0.15rem; text-align: center; color: #fff; }
+.memory-cut p small { color: #ffffffb3; }

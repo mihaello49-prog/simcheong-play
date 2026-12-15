@@ -277,3 +277,7 @@
  .gc-result h3{line-height:32px;font-size:18px}.pulled{gap:6px}.gc-after{gap:5px}.gc-card b{font-size:11px}.gc-card-art{height:88px}.gc-card .card-art>.sdf{width:112%}.gc-big-text b{font-size:28px}
  .pulled.one .gc-big{bottom:164px}
 }
+
+/* 성급(★): 빈 별은 흐리게. 승급한 카드에는 별 표식 */
+.gc-stars i { font-style: normal; color: #ffffff40; }
+.gc-new.up { background: linear-gradient(#ffe3a0, #d79a3c); color: #3a2208; }

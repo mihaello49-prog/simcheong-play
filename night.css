@@ -449,6 +449,8 @@ i.gain-pearl { position: absolute; left: 50%; top: 36%; width: 76px; height: 76p
 /* 초반 실패 경고: 홈 화면 위쪽에 뜨는 띠 */
 .early-warn { position: fixed; z-index: 3; left: 16px; right: 16px; bottom: calc(var(--pr-bottom) + 372px); margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .early-warn li { padding: 10px 14px; border-left: 3px solid #ff6b7d; background: linear-gradient(90deg, #4a1426f2, #2a1230d9); color: #fff; font-size: 15px; line-height: 1.5; word-break: keep-all; }
+.room-album button { background: #1d2850; border-color: var(--line); color: #a9b0cf; }
+.room-album li.open button { background: #2a3560; border-color: #e2b86a; color: #fff; }
 
 /* 대화 로그는 인물 초상과 여백으로 대사를 구분한다. */
 .veil:has(.history) { z-index: 36; padding: 0; background: #08162b80; backdrop-filter: blur(6px); }

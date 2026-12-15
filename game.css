@@ -380,3 +380,14 @@
 }
 .rm .gs *, .rm .nego * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .gs *, .nego * { animation: none !important; } }
+
+/* 등급(희귀도)과 성급(★)을 따로 표시: 등급은 카드 왼쪽 위 글자, 성급은 이름 위 별 */
+.stars i { font-style: normal; color: #ffffff47; text-shadow: none; }
+.tile-grade { position: absolute; left: 3px; top: 25px; padding: 0 4px; border-radius: 3px; background: #0c1230b3; font: 900 italic 10.5px/15px Georgia, var(--serif); color: #b7c3dd; }
+.tile-grade.gR { color: #8fdfe6; }
+.tile-grade.gSR { color: #d3b8ff; }
+.tile-grade.gSSR { color: #ffdb94; }
+.hero-star { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 2px; font-size: 13px; color: #d8d4ea; }
+.hero-star b { color: #ffe3a8; font-size: 14px; }
+.hero-star span { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 180px; }
+.hero-star .pips { max-width: 120px; }
