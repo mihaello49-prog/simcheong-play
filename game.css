@@ -253,6 +253,41 @@
 .sd-bubble.client::after { inset: 1px 0 1px 1.5px; background: linear-gradient(100deg, #87344f, #54243f 75%); }
 .sd-bubble.client small { position: absolute; left: 7cqw; top: 0; transform: translateY(-62%); padding: 0 3cqw; background: var(--gold); color: #43182f; font-size: max(11px, 2.8cqw); font-weight: 700; line-height: 1.7; white-space: nowrap; clip-path: polygon(1.4cqw 0, 100% 0, calc(100% - 1.4cqw) 100%, 0 100%); }
 @keyframes client-in { from { opacity: 0; transform: translateX(14%); } }
+/* 거래처 반론이 꽂히는 연출: 박히는 말풍선·멈칫·어두워짐·움찔·흔들림·섬광과 집중선. 세기 lv1~3은 압박이 오른 만큼 */
+.impact { --k: 1; }
+.impact.lv2 { --k: 1.45; }
+.impact.lv3 { --k: 2; }
+.impact .sd-bubble.client { transform-origin: 80% 60%; animation: client-slam .62s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes client-slam {
+  0% { opacity: 0; scale: calc(1 + .22 * var(--k)); translate: 4% -6%; }
+  22% { opacity: 1; scale: calc(1 - .045 * var(--k)); translate: 0 0; }
+  40% { scale: calc(1 - .045 * var(--k)); }
+  62% { scale: calc(1 + .018 * var(--k)); }
+  100% { scale: 1; }
+}
+/* 꽂히는 순간 주변을 멈추고 어둡게 해서 말풍선에 눈이 가게 한다 */
+.impact.struck .actor-in, .impact.struck .cast { animation-play-state: paused; }
+.impact::after { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 72% 22%, transparent 25%, #1f0a1c 95%); animation: impact-dim 1.3s ease-out both; }
+@keyframes impact-dim { 0% { opacity: 0; } 14% { opacity: calc(.32 + .1 * var(--k)); } 100% { opacity: 0; } }
+.impact .actor.hit { animation: sd-recoil .55s .1s ease-out; }
+@keyframes sd-recoil { 30% { translate: 0 calc(.5cqw * var(--k)); rotate: calc(-2.4deg * var(--k)); } 60% { rotate: calc(1deg * var(--k)); } }
+.impact .actor:nth-child(3).hit { animation-name: sd-recoil-r; }
+@keyframes sd-recoil-r { 30% { translate: 0 calc(.5cqw * var(--k)); rotate: calc(2.4deg * var(--k)); } 60% { rotate: calc(-1deg * var(--k)); } }
+/* 회의실이 흔들리고, 말풍선 뒤로 섬광과 집중선이 터진다. 집중선은 미리 그린 그림(make_impact_lines.py): CSS로 그리면 터질 때 화면이 멈춘다 */
+.impact .meeting-bg, .impact .cast-row, .impact .sd-name, .impact .order { animation: impact-shake .42s .1s linear both; }
+@keyframes impact-shake {
+  0%, 100% { translate: 0 0; }
+  15% { translate: calc(-1.3cqw * var(--k)) calc(.5cqw * var(--k)); }
+  32% { translate: calc(1.1cqw * var(--k)) calc(-.4cqw * var(--k)); }
+  50% { translate: calc(-.7cqw * var(--k)) calc(.3cqw * var(--k)); }
+  70% { translate: calc(.4cqw * var(--k)) 0; }
+  85% { translate: calc(-.2cqw * var(--k)) 0; }
+}
+.impact-fx { --s: calc(120cqw + 25cqw * var(--k)); display: block; position: absolute; z-index: 1; left: calc(72% - var(--s) / 2); top: calc(30% - var(--s) / 2); width: var(--s); height: var(--s); pointer-events: none; background: url("assets/nego/impact_lines.png") center / contain no-repeat; animation: impact-fx .7s .06s ease-out both; }
+@keyframes impact-fx { 0% { opacity: 0; scale: .6; } 12% { opacity: calc(.6 + .2 * var(--k)); scale: 1; } 100% { opacity: 0; scale: 1.12; } }
+/* 움직임 줄이기: 흔들림·섬광·크기 변화 없이 어두워지기만 한다 */
+.impact.calm .sd-bubble.client, .impact.calm .actor.hit, .impact.calm .meeting-bg, .impact.calm .cast-row, .impact.calm .sd-name, .impact.calm .order { animation: none; }
+.impact.calm .impact-fx { display: none; }
 .unspoken { visibility: hidden; }
 .ribbon { position: absolute; z-index: 2; left: 5%; bottom: 3.5%; width: 90%; height: min(16cqw, 24%); display: flex; align-items: center; gap: 2.4cqw; padding: 0 4cqw 0 0; overflow: hidden; border: 1px solid #f6dcaecc; border-radius: 2cqw; background: linear-gradient(105deg, var(--tone), #2c3560f0 48%, #1d2648eb); box-shadow: 0 .6cqw 1.6cqw #33132233; color: #fff; text-align: left; text-shadow: 0 1px 3px #070920; }
 .ribbon.under { animation: ribbon-back 1.5s both; }
