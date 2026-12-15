@@ -15,7 +15,7 @@
   --sans: 'Noto Sans KR', 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
   --fs: clamp(16px, 1cqw + 12px, 25px);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body, #root, .app { height: 100%; margin: 0; }
 
 /* 세로 화면 틀. 좁은 화면(휴대폰)에서는 화면 전체, 넓은 화면에서는 가운데 9:16 틀 + 바깥은 흐린 배경.
