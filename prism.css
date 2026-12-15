@@ -230,7 +230,6 @@
 /* 큰 카드 */
 .gc-big{position:absolute;inset:0;overflow:hidden;isolation:isolate}
 .gc-rays{position:absolute;left:50%;top:40%;width:190cqh;height:190cqh;margin:-95cqh;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--g) 13%,transparent) 0 5deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000,transparent 62%);mask:radial-gradient(circle,#000,transparent 62%);animation:gc-spin 60s linear infinite}
-.gc-big .gc-stand{position:absolute;top:11cqh;left:50%;height:125cqh;width:auto;transform:translateX(-50%);filter:drop-shadow(0 0 20px var(--g));animation:gc-rise .45s cubic-bezier(.2,.8,.3,1)}
 .gc-big .gc-sd{position:absolute;z-index:1;bottom:calc(var(--pr-bottom) + 264px);left:50%;width:min(50cqw,27cqh);pointer-events:none;height:auto;transform:translateX(-50%);filter:drop-shadow(0 0 20px var(--g));animation:gc-rise .45s cubic-bezier(.2,.8,.3,1)}
 .gc-big-text{position:absolute;inset:auto 0 0;padding:100px 22px calc(var(--pr-bottom) + 44px);background:linear-gradient(transparent,#0f1731d9 40%,#0f1731);display:grid;justify-items:center;gap:6px;text-align:center}
 .gc-big-text p{display:flex;align-items:center;gap:10px;margin:0}
