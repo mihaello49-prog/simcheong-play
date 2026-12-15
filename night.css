@@ -94,6 +94,10 @@ button:disabled { opacity: .42; }
 .stage .hud-menu button:hover { background: none; color: #fff; }
 .stage .hud-menu button.gear { left: auto; top: calc(var(--pr-top) - 6px); right: 10px; color: #fff; filter: drop-shadow(0 1px 3px #0f1731); }
 
+/* 스탠딩이 화면 아래로 넘쳐도 무대가 스크롤되지 않게 한다. hidden 이면 대사창을 누를 때(포커스)
+   브라우저가 무대를 몇백 px 끌어올려 인물 전체가 위로 튀었다 (2026-12-15, 치호 당황→미소) */
+.stage { overflow: clip; }
+
 /* ───── 본편: 인물 배치 ─────
    혼자일 때 크기(138cqh)를 기준으로, 사람이 늘면 --zoom 만큼만 물러난다. 얼굴 높이는 그대로 두고
    얼굴이 --x 자리에 오게 세운다. 몸이 겹치거나 바깥 팔이 잘리는 것은 괜찮다. */
