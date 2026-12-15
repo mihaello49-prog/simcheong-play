@@ -63,11 +63,26 @@ button:disabled { opacity: .42; }
 .title .title-rule, .title .title-foot { margin-top: 2px; max-width: none; font-size: 11px; color: #aab4cf; text-shadow: none; }
 
 /* ───── 본편: 대화 ───── */
-.stage .hud-info { border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0; top: 0; left: 0; right: 0; height: 104px; padding: calc(var(--pr-top) - 2px) 70px 34px 18px; background: linear-gradient(#0f1731b8, transparent); pointer-events: none; }
-.stage .hud-info > * { font-size: 12.5px; font-weight: 400; color: #efe7dc; text-shadow: 0 1px 4px #0f1731; }
-.stage .hud-info .hud-title { grid-row: 1; grid-column: 1 / -1; font-size: 17px; font-weight: 700; color: #fff; }
-.stage .hud-info .kind { color: #f3d7ad; }
-.stage .hud-info .kind::before { content: '·'; margin: 0 5px; color: #efe7dc; }
+/* 조작은 위에 모아 대사와 터치 영역을 분리한다. */
+.stage .hud-info {
+  display: grid; grid-template-columns: auto auto minmax(0,1fr); align-content: start; gap: 2px 6px;
+  inset: 0 0 auto; height: 112px; padding: var(--pr-top) calc(5 * var(--tool) + 16px) 0 4cqw;
+  background: linear-gradient(#091734cf, transparent); border: none; border-radius: 0; box-shadow: none; backdrop-filter: none; pointer-events: none;
+}
+.stage { --tool: clamp(38px, 10.5cqw, 48px); }
+.stage .hud-info > * { font: 500 11px var(--sans); color: #fff; text-shadow: 0 1px 4px #081428; }
+.stage .hud-info .kind { color: #ffe7b9; }
+.stage .hud-info .hud-title { min-width: 0; grid-column: 1/-1; font: 700 clamp(13px,3.8cqw,17px) var(--sans); }
+.stage .hud .hud-menu { display: flex; position: absolute; z-index: 8; top: calc(var(--pr-top) - 4px); right: 2cqw; width: max-content; flex-wrap: nowrap; gap: 0; }
+.stage .hud .hud-menu button {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px;
+  position: static; width: var(--tool); min-width: 0; padding: 0; height: 46px; font: 500 10px var(--sans);
+  color: #fff; text-shadow: 0 1px 4px #05142b; border-radius: 10px; white-space: nowrap;
+}
+.stage .hud-menu button .pr-icon { width: 19px; height: 19px; margin: 0; filter: drop-shadow(0 1px 2px #0c172a); }
+.stage .hud .hud-menu button:is(:hover,.on) { background: #112342a6; color: #ffedbd; }
+.stage .hud .hud-menu button.on { box-shadow: inset 0 -2px #ffedbd; }
+.stage .gear::after { content: '메뉴'; }
 .stage .dialogue, .stage .dialogue.narr {
   left: 0; right: 0; bottom: 0; transform: none; width: 100%; min-height: max(286px, 39cqh); padding: 92px 26px calc(var(--pr-bottom) + 74px);
   display: flex; flex-direction: column; justify-content: flex-start;
@@ -83,16 +98,16 @@ button:disabled { opacity: .42; }
 .stage .dialogue.mono .text { color: #d5def6; font-style: normal; }
 .stage .next { right: 24px; bottom: calc(var(--pr-bottom) + 58px); width: 22px; height: 22px; background: none; }
 .next svg { width: 20px; fill: none; stroke: #e58aa2; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.stage .hud-menu::before { content: ''; position: absolute; z-index: 8; left: 20px; right: 20px; bottom: calc(var(--pr-bottom) + 46px); height: 1px; background: #efe3cf3d; pointer-events: none; }
-.stage .hud-menu button:not(.gear), .pr-select .hud-menu button:not(.gear) { bottom: calc(var(--pr-bottom) - 4px); width: 22%; min-width: 0; color: #e9e2da; font-size: 14px; text-shadow: 0 1px 4px #0b1022; }
-.stage .hud-menu button:nth-child(1) { left: 6%; }
-.stage .hud-menu button:nth-child(2) { left: 28%; }
-.stage .hud-menu button:nth-child(3) { left: 50%; }
-.stage .hud-menu button:nth-child(4) { left: 72%; }
-.stage .hud-menu button:not(.gear) .pr-icon { display: none; }
-.stage .hud-menu button.on { background: none; color: #ffd08f; font-weight: 700; }
-.stage .hud-menu button:hover { background: none; color: #fff; }
-.stage .hud-menu button.gear { left: auto; top: calc(var(--pr-top) - 6px); right: 10px; color: #fff; filter: drop-shadow(0 1px 3px #0f1731); }
+.stage[data-scene="prologue"]:not([data-shot]) .dialogue.narr {
+  --fade: clamp(62px, 10cqh, 100px);
+  min-height: calc(clamp(138px, 18cqh, 182px) + var(--fade));
+  padding: var(--fade) 7cqw calc(var(--pr-bottom) + 28px);
+  background: linear-gradient(transparent, #0b142a78 calc(var(--fade) * .48), #091228db var(--fade), #070e1df7);
+  justify-content: center; text-align: center; text-wrap: balance;
+}
+.stage[data-scene="prologue"]:not([data-shot]) .dialogue.narr .text { color: #fff; }
+.stage[data-scene="prologue"]:not([data-shot]) .dialogue.narr .next { bottom: var(--pr-bottom); right: calc(50% - 11px); }
+.stage[data-scene="prologue"]:not([data-shot]) .dialogue.narr .next svg { stroke: #ffedcb; }
 
 /* 스탠딩이 화면 아래로 넘쳐도 무대가 스크롤되지 않게 한다. hidden 이면 대사창을 누를 때(포커스)
    브라우저가 무대를 몇백 px 끌어올려 인물 전체가 위로 튀었다 (2026-12-15, 치호 당황→미소) */
@@ -406,7 +421,6 @@ i.gain-pearl { position: absolute; left: 50%; top: 36%; width: 76px; height: 76p
 /* 발자국 장면만 대사가 위쪽에 온다 */
 .stage[data-shot=footsteps] .dialogue.narr { bottom: auto; min-height: var(--walk-box); padding: 26px 26px 60px; background: linear-gradient(transparent, #0f1731c7 20% 80%, transparent); }
 .stage[data-shot=footsteps] .next { bottom: 54px; }
-.stage[data-shot=footsteps] .hud-menu::before { top: calc(12cqh + var(--walk-box) - 50px); bottom: auto; }
 .event-grid button { border: 1px solid var(--line); border-radius: 6px; background: #1f2b50; color: var(--ink); font-weight: 500; }
 .event-grid button:disabled { background: #18223f; color: var(--dim); }
 .event-full { border-radius: 4px; }
@@ -433,5 +447,25 @@ i.gain-pearl { position: absolute; left: 50%; top: 36%; width: 76px; height: 76p
 }
 
 /* 초반 실패 경고: 홈 화면 위쪽에 뜨는 띠 */
-.danger { position: fixed; z-index: 3; left: 16px; right: 16px; bottom: calc(var(--pr-bottom) + 372px); margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.danger li { padding: 10px 14px; border-left: 3px solid #ff6b7d; background: linear-gradient(90deg, #4a1426f2, #2a1230d9); color: #fff; font-size: 15px; line-height: 1.5; word-break: keep-all; }
+.early-warn { position: fixed; z-index: 3; left: 16px; right: 16px; bottom: calc(var(--pr-bottom) + 372px); margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.early-warn li { padding: 10px 14px; border-left: 3px solid #ff6b7d; background: linear-gradient(90deg, #4a1426f2, #2a1230d9); color: #fff; font-size: 15px; line-height: 1.5; word-break: keep-all; }
+
+/* 대화 로그는 인물 초상과 여백으로 대사를 구분한다. */
+.veil:has(.history) { z-index: 36; padding: 0; background: #08162b80; backdrop-filter: blur(6px); }
+.modal.history { background: linear-gradient(165deg,#182137,#101624 42%,#0c1220); color: #f4f5fa; overflow: hidden; }
+.modal.history:focus { outline: none; }
+.modal.history header { flex: none; padding: var(--pr-top) 6cqw 14px; border-bottom: 1px solid #ffffff19; }
+.modal.history .x { width: 44px; padding: 0; display: grid; place-items: center; color: #ffdfac; }
+.modal.history { height: 100%; max-height: none; border: none; border-radius: 0; }
+.history h2 { font: 600 18px var(--sans); }
+.history .modal-body { padding: 24px 6cqw calc(var(--pr-bottom) + 12px) 65px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #495163 transparent; }
+.history .log { gap: 0; font-size: 15px; line-height: 1.7; }
+.history .log .choice { all: unset; display: block; word-break: keep-all; }
+.history .log li { position: relative; overflow-wrap: anywhere; }
+.history .log li + li:not(.continued) { margin-top: 20px; }
+.history .log b { display: block; margin: 0 0 4px; font-size: 13px; color: #ffdfac; }
+.history .log .narr { color: #b2bbcf; }
+.history .log .mono { color: inherit; font-style: normal; }
+.log-portrait { position: absolute; left: -46px; top: 0; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #9eabc2; }
+.log-portrait img { position: absolute; left: 50%; top: 1px; height: 515%; width: auto; max-width: none; }
+.history .choice b::before { content: '✓  '; }
