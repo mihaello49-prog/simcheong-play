@@ -172,6 +172,8 @@
 .nego-tags { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
 .nego-tags span { padding: 0 11px; background: #0e15328f; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); font-size: 12.5px; line-height: 24px; color: #cfcbe0; white-space: nowrap; }
 .nego-tags b { margin-left: 2px; color: #ffdf8c; }
+.nego-tags .style.retract b { color: #ff9db0; }
+.foe-style { margin: 4px 0 0; font-size: 12px; color: #ffe3bbcc; }
 .form-go { flex: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding-top: 6px; }
 .form-go p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; max-width: 124px; }
 .form-go small { width: 100%; font-size: 12px; color: #e6dcc9; }
