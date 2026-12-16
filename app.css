@@ -302,7 +302,17 @@ body:has(.hub) .toast { bottom: calc(5.6rem + env(safe-area-inset-bottom)); }
 
 /* 엔딩 화면의 그림 */
 .ending-cg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ending.with-cg { place-items: end center; }
+.ending.with-cg { place-items: end center; cursor: pointer; }
+.ending.with-cg .ending-cg { animation: cg-in 1.2s ease both; }
+.ending.with-cg .ending-box { opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity 0.9s ease, transform 0.9s ease; cursor: auto; }
+.ending.with-cg.reveal .ending-box { opacity: 1; transform: none; pointer-events: auto; }
+@keyframes cg-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.cg-viewer { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #000; cursor: zoom-out; animation: cg-in 0.4s ease both; }
+.cg-viewer img { width: 100%; height: 100%; object-fit: contain; }
+.diary-art, .event-full-btn { position: relative; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.event-full-btn { width: 100%; }
+.bonus-tag { flex: none; margin-right: 8px; padding: 1px 8px; border-radius: 99px; background: linear-gradient(90deg, #ffcf6b, #ff9ec4); color: #4a1530; font: 700 11.5px/1.6 inherit; font-style: normal; }
+.view-hint { position: absolute; right: 8px; bottom: 8px; padding: 2px 10px; border-radius: 99px; background: #0f1731b3; color: #fff; font-size: 12px; pointer-events: none; }
 .ending.with-cg .ending-box { width: min(980px, 100%); padding: clamp(1rem, 2.4cqw, 1.8rem); background: rgba(255, 255, 255, 0.78); }
 .ending.with-cg h1 { font-size: clamp(1.6rem, 4cqw, 2.4rem); }
 .ending-box .e-art.e-spot { width: min(300px, 60%); margin-bottom: 1rem; }
