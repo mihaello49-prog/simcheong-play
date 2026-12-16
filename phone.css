@@ -427,3 +427,76 @@ body:has(.modal, .play-menu) .ph-alert {
     font-size: 13px;
   }
 }
+
+.ph-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ph-avatar.ph-sun {
+  background-image: url(assets/characters/seonwoo_default.png);
+}
+.ph-avatar.ph-unknown {
+  background: #506581;
+  color: white;
+  font-size: 19px;
+}
+.ph-read {
+  align-self: end;
+  font-size: 11px;
+  color: #536684;
+}
+.ph-file small {
+  display: block;
+  color: #9b4951;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.ph-note {
+  border-top: 1px solid #213a591c;
+  margin-top: 20px;
+  padding-top: 14px;
+}
+.ph-note h3 {
+  margin: 4px 0;
+  font-size: 17px;
+}
+.ph-note p {
+  margin-top: 6px;
+}
+.ph-call {
+  height: 100%;
+  background: linear-gradient(#101e36da, #081426fa), url(assets/backgrounds/seaside_night.jpg) center/cover;
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.ph-call small {
+  color: #d2dceb;
+  letter-spacing: .06em;
+}
+.ph-call .ph-avatar {
+  width: min(34vw, 16dvh, 128px);
+  height: min(34vw, 16dvh, 128px);
+  margin: 5dvh 0 12px;
+}
+.ph-call p {
+  min-height: 3em;
+  padding: 0 18px;
+  margin: 5dvh 0;
+  font-size: 17px;
+}
+.ph-call button {
+  background: #287560;
+  color: white;
+  border-radius: 30px;
+  width: 62%;
+  min-height: 49px;
+}
+.ph-call button.hangup {
+  background: #993d56;
+}
